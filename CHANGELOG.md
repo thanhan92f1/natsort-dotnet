@@ -16,4 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `IComparer<ReadOnlyMemory<char>>`, with cached instances for every
   `StringComparison`.
 - `NaturalSortOptions.IgnoreWhitespace` and `NaturalSortOptions.AsciiDigitsOnly`.
+- LINQ helpers `OrderByNatural`, `OrderByNaturalDescending`, `ThenByNatural`
+  and `ThenByNaturalDescending`.
+- BenchmarkDotNet project comparing against the common Regex padding
+  approach; CI runs it with the short job and posts results to the job summary.
 - Targets net8.0 and netstandard2.0.
