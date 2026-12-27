@@ -62,6 +62,7 @@ jobs:
         run: |
           dotnet format src/NatSort/NatSort.csproj --verify-no-changes --verbosity diagnostic
           dotnet format tests/NatSort.Tests/NatSort.Tests.csproj --verify-no-changes --verbosity diagnostic
+          dotnet format bench/NatSort.Benchmarks/NatSort.Benchmarks.csproj --verify-no-changes --verbosity diagnostic
 
   pack:
     runs-on: ubuntu-latest
@@ -77,6 +78,27 @@ jobs:
           ls -l artifacts
           unzip -l artifacts/*.nupkg | grep -E 'lib/|README|nuspec'
           unzip -l artifacts/*.snupkg | grep -E '\.pdb'
+
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Run benchmarks (short job)
+        run: dotnet run -c Release --project bench/NatSort.Benchmarks -- --filter '*' --job short --exporters github
+      - name: Job summary
+        shell: bash
+        run: |
+          {
+            echo "## Benchmarks (BenchmarkDotNet, ShortRun)"
+            echo
+            for f in BenchmarkDotNet.Artifacts/results/*-report-github.md; do
+              cat "$f"
+              echo
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
 
   gitleaks:
     runs-on: ubuntu-latest
