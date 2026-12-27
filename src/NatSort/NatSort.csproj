@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <AssemblyName>NatSort</AssemblyName>
+    <RootNamespace>NatSort</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible Condition="'$(TargetFramework)' == 'net8.0'">true</IsAotCompatible>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Package">
+    <PackageId>NatSort</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Nguyen Thanh An</Authors>
+    <Copyright>Copyright (c) 2026 Nguyen Thanh An</Copyright>
+    <Description>Cross-platform, allocation-free natural sort order for .NET ("file2" before "file10"): an IComparer for strings and ReadOnlyMemory, a span-based Compare, and LINQ OrderByNatural/ThenByNatural. Arbitrarily long numbers, ordinal or culture-aware text, Unicode digits.</Description>
+    <PackageTags>natural-sort;natural-order;sort;comparer;icomparer;strcmplogicalw;span</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/thanhan92f1/natsort-dotnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/thanhan92f1/natsort-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>
