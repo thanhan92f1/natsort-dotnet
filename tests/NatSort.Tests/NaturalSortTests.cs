@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Xunit;
@@ -149,7 +148,7 @@ public class NaturalSortTests
     public void NullAndEmpty()
     {
         var c = NaturalStringComparer.Ordinal;
-        Assert.Equal(0, c.Compare(null, null));
+        Assert.Equal(0, c.Compare((string?)null, null));
         Assert.True(c.Compare(null, string.Empty) < 0);
         Assert.True(c.Compare(string.Empty, null) > 0);
         AssertOrder(c, string.Empty, "0", "a");
@@ -179,13 +178,12 @@ public class NaturalSortTests
 
         foreach (NaturalStringComparer comparer in comparers)
         {
-            IComparer<ReadOnlyMemory<char>> memory = comparer;
             foreach (string x in samples)
             {
                 foreach (string y in samples)
                 {
                     int expected = comparer.Compare(x, y);
-                    Assert.Equal(expected, memory.Compare(x.AsMemory(), y.AsMemory()));
+                    Assert.Equal(expected, comparer.Compare(x.AsMemory(), y.AsMemory()));
                     Assert.Equal(
                         expected,
                         NaturalSort.Compare(x.AsSpan(), y.AsSpan(), comparer.Comparison, comparer.Options));
