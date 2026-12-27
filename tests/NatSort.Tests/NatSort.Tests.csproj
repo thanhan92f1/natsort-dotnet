@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- CI overrides these: -p:TestTargetFramework=net9.0 runs the suite on
+         .NET 9, -p:LibraryTargetFramework=netstandard2.0 tests that build. -->
+    <TestTargetFramework Condition="'$(TestTargetFramework)' == ''">net8.0</TestTargetFramework>
+    <TargetFramework>$(TestTargetFramework)</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" Version="4.9.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(LibraryTargetFramework)' == ''">
+    <ProjectReference Include="..\..\src\NatSort\NatSort.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LibraryTargetFramework)' != ''">
+    <ProjectReference Include="..\..\src\NatSort\NatSort.csproj"
+                      SetTargetFramework="TargetFramework=$(LibraryTargetFramework)" />
+  </ItemGroup>
+
+</Project>
